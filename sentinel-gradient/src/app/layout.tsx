@@ -1,28 +1,16 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import {
-  Montserrat,
-  Playfair_Display,
-} from "next/font/google";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
+import { Header } from "@/components/ui/header";
+import { Footer } from "@/components/ui/footer";
 
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -62,16 +50,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${montserrat.variable} ${playfair.variable} antialiased bg-sg-night text-off-white`}
-      >
-        <a
-          href="#main-content"
-          className="skip-to-content"
-        >
+      <body>
+        <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <Header />
         {children}
+        <Footer />
         <Analytics />
         {googleAnalyticsId ? (
           <>
