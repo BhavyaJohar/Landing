@@ -8,10 +8,10 @@ import { trackEvent } from "@/lib/analytics";
 type ButtonVariant = "primary" | "secondary" | "light" | "disabled";
 
 const variantClassMap: Record<ButtonVariant, string> = {
-  primary: "btn-primary",
-  secondary: "btn-secondary",
-  light: "btn-light-azure",
-  disabled: "btn-disabled",
+  primary: "btn btn-primary",
+  secondary: "btn btn-secondary",
+  light: "btn btn-primary",
+  disabled: "btn btn-disabled",
 };
 
 type BaseProps = {

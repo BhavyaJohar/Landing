@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Header } from "@/components/ui/header";
-import { Footer } from "@/components/ui/footer";
 import { ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, RecordList } from "@/components/ui/card";
 import { StructuredData } from "@/components/structured-data";
+import { CapabilityIndex } from "@/components/moments";
+import { ContourGlyph } from "@/components/glyphs";
+import { GLYPH_ORDER } from "@/lib/contours";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
@@ -82,125 +83,85 @@ export default function CapabilitiesPage() {
     serviceType: capabilityAreas.map((area) => area.title),
   };
 
+  const figures = GLYPH_ORDER.map((name) => <ContourGlyph key={name} name={name} />);
+
   return (
-    <div className="relative overflow-hidden">
-      <div className="hero-aurora" aria-hidden="true" />
-      <main
-        id="main-content"
-        className="relative mx-auto flex min-h-screen w-full max-w-[1200px] flex-col px-6 py-24 sm:px-10 lg:px-16"
-      >
-        <Header />
+    <main id="main-content">
+      <StructuredData id="capabilities-breadcrumbs" data={breadcrumbSchema} />
+      <StructuredData id="capabilities-services" data={serviceSchema} />
 
-        <StructuredData id="capabilities-breadcrumbs" data={breadcrumbSchema} />
-        <StructuredData id="capabilities-services" data={serviceSchema} />
-
-        {/* Hero */}
-        <section className="mt-16 flex flex-col gap-10 md:mt-20 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl space-y-6 reveal-up">
-            <p className="text-sm uppercase tracking-[0.3em] text-gray-azure-subtle">
-              Capabilities Portfolio
-            </p>
-            <h1 className="text-4xl leading-tight sm:text-5xl">Our Expertise.</h1>
-            <p className="text-lg leading-relaxed text-gray-azure">
+      <section className="page-hero page-hero--split" data-enter aria-labelledby="cap-title">
+        <div className="wrap">
+          <div className="page-hero__split">
+            <div className="page-hero__copy">
+              <p className="kicker enter" style={{ ["--i" as string]: 0 }}>
+                Capabilities Portfolio
+              </p>
+              <h1 id="cap-title" className="display enter" style={{ ["--i" as string]: 1 }}>
+                Our Expertise.
+              </h1>
+            </div>
+            <p className="lead enter" style={{ ["--i" as string]: 2 }}>
               Sentinel Gradient LLC develops advanced artificial intelligence and machine learning systems for government and
               commercial organizations. Our teams help clients solve complex problems, improve decisions, automate critical
               workflows, and turn data into measurable results. Download our{" "}
-              <Link
-                href="/documents/sentinel-gradient-capability-statement.pdf"
-                className="underline decoration-sg-light-azure hover:text-off-white"
-              >
+              <Link href="/documents/sentinel-gradient-capability-statement.pdf" className="link">
                 capability statement
               </Link>{" "}
               or connect with our{" "}
-              <Link href="/contracts" className="underline decoration-sg-light-azure hover:text-off-white">
+              <Link href="/contracts" className="link">
                 contracting team
               </Link>{" "}
               for tailored teaming discussions.
             </p>
           </div>
-
-          <Card className="reveal-up reveal-delay-1 md:max-w-sm">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-gray-azure-subtle">
-              Evaluation Focus
-            </p>
-            <ul className="sg-bullet-list mt-4 space-y-3 text-sm text-gray-azure">
-              <li>
-                Custom AI and machine learning model development.
-              </li>
-              <li>
-                Predictive analytics, forecasting, and decision support.
-              </li>
-              <li>
-                Model optimization, testing, and deployment.
-              </li>
-            </ul>
+          <Card className="focus-plate enter" style={{ ["--i" as string]: 3 }}>
+            <p className="plate-label">Evaluation Focus</p>
+            <RecordList
+              className="register--cols"
+              items={[
+                "Custom AI and machine learning model development.",
+                "Predictive analytics, forecasting, and decision support.",
+                "Model optimization, testing, and deployment.",
+              ]}
+            />
           </Card>
-        </section>
+        </div>
+      </section>
 
-        {/* Technical Competencies (normal dark canvas, no alt background) */}
-        <section className="mt-24 space-y-8">
-          <div className="reveal-up">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-gray-azure-subtle">
-              Technical Competencies
-            </p>
-            <h2 className="text-3xl sm:text-4xl">Precision-led research, ready for operational scrutiny.</h2>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-azure">
-              Each capability tile distills the engineering focus areas we bring to partners. The work is grounded in measurable
-              benchmarks, collaborative workflows, and practical solutions that create value beyond research for its own sake.
-            </p>
-          </div>
-
-          <ul className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-            {capabilityAreas.map((area, index) => (
-              <li key={area.title}>
-                <Card className={`reveal-up ${index % 3 === 1 ? "reveal-delay-1" : index % 3 === 2 ? "reveal-delay-2" : ""}`}>
-                  <div className="space-y-3">
-                    <h3 className="font-serif text-2xl text-off-white">{area.title}</h3>
-                    <p className="text-base leading-relaxed text-gray-azure">{area.description}</p>
-                  </div>
-                  {area.tags?.length ? (
-                    <div className="mt-5 flex flex-wrap gap-2" aria-label="Key technologies and themes">
-                      {area.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-gray-azure"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Readiness Signals */}
-        <Card className="mt-24 space-y-6">
-          <h2 className="text-3xl">Readiness Signals We Deliver</h2>
-          <p className="max-w-3xl text-base leading-relaxed text-gray-azure">
-            Partners count on Sentinel Gradient for analytic depth, practical implementation, and clear evidence of technical
-            progress. Our work emphasizes direct collaboration, deployable prototypes, and measured performance.
+      <section className="section" aria-labelledby="competencies-title">
+        <div className="wrap">
+          <p className="kicker">Technical Competencies</p>
+          <h2 id="competencies-title">Precision-led research, ready for operational scrutiny.</h2>
+          <p className="section-intro">
+            Each capability tile distills the engineering focus areas we bring to partners. The work is grounded in measurable
+            benchmarks, collaborative workflows, and practical solutions that create value beyond research for its own sake.
           </p>
-          <ul className="sg-bullet-list space-y-3 text-base text-gray-azure">
-            {readinessSignals.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <div>
-            <ButtonLink
-              href="/contact"
-              eventName="nav_internal_click"
-              eventParams={{ destination: "contact", location: "capabilities_readiness" }}
-            >
-              Learn More / Contact Us
-            </ButtonLink>
-          </div>
-        </Card>
+          <CapabilityIndex areas={capabilityAreas} figures={figures} />
+        </div>
+      </section>
 
-        <Footer />
-      </main>
-    </div>
+      <section className="section" aria-labelledby="readiness-title">
+        <div className="wrap split">
+          <div className="split__lead">
+            <h2 id="readiness-title">Readiness Signals We Deliver</h2>
+            <p>
+              Partners count on Sentinel Gradient for analytic depth, practical implementation, and clear evidence of technical
+              progress. Our work emphasizes direct collaboration, deployable prototypes, and measured performance.
+            </p>
+            <div className="btn-row">
+              <ButtonLink
+                href="/contact"
+                eventName="nav_internal_click"
+                eventParams={{ destination: "contact", location: "capabilities_readiness" }}
+              >
+                Learn More / Contact Us
+              </ButtonLink>
+            </div>
+          </div>
+          <RecordList className="split__main" items={readinessSignals} />
+        </div>
+      </section>
+    </main>
   );
 }
