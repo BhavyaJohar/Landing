@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState, type ReactNode } from "react";
+import { FormEvent, useId, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 type ContactFormProps = {
@@ -24,6 +24,9 @@ export function ContactForm({
   buttonVariant = "primary",
 }: ContactFormProps) {
   const [status, setStatus] = useState<FormStatus>({ type: "idle", message: "" });
+  // Required fields left empty on the last submit attempt (per-field hints beneath each control).
+  const [missing, setMissing] = useState<Record<string, boolean>>({});
+  const uid = useId();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,6 +39,7 @@ export function ContactForm({
     const message = String(formData.get("message") ?? "").trim();
 
     if (!name || !email || !message) {
+      setMissing({ name: !name, email: !email, message: !message });
       setStatus({
         type: "error",
         message: "Please provide your name, email, and message before submitting.",
@@ -54,6 +58,7 @@ export function ContactForm({
 
     window.location.href = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     form.reset();
+    setMissing({});
     setStatus({
       type: "success",
       message: "Your email client has opened with the inquiry details. You can also reach us directly at bhavya@sentinelgradient.com.",
@@ -67,20 +72,39 @@ export function ContactForm({
     if (!target.name) return;
     const has = target.value.trim().length > 0;
     setFilled((prev) => (prev[target.name] === has ? prev : { ...prev, [target.name]: has }));
+    if (has) setMissing((prev) => (prev[target.name] ? { ...prev, [target.name]: false } : prev));
   };
   const requiredFilled = ["name", "email", "message"].filter((n) => filled[n]).length;
 
-  const field = (index: string, label: string, name: string, control: ReactNode, wide = false) => (
-    <label className={wide ? "sheet-field sheet-field--wide" : "sheet-field"} data-filled={filled[name] ? "true" : undefined}>
-      <span className="sheet-field__label">
-        <span className="index" aria-hidden="true">
-          {index}
+  type A11y = { "aria-invalid"?: true; "aria-describedby"?: string };
+  const field = (
+    index: string,
+    label: string,
+    name: string,
+    control: (a11y: A11y) => ReactNode,
+    wide = false,
+  ) => {
+    const errorId = `${uid}-${name}-error`;
+    const invalid = Boolean(missing[name]);
+    return (
+      <div className={wide ? "sheet-field sheet-field--wide" : "sheet-field"} data-filled={filled[name] ? "true" : undefined}>
+        <label className="sheet-field__label" htmlFor={`${uid}-${name}`}>
+          <span className="index" aria-hidden="true">
+            {index}
+          </span>
+          {label}
+        </label>
+        <span className="sheet-field__control">
+          {control(invalid ? { "aria-invalid": true, "aria-describedby": errorId } : {})}
         </span>
-        {label}
-      </span>
-      <span className="sheet-field__control">{control}</span>
-    </label>
-  );
+        {invalid ? (
+          <span id={errorId} className="field-error">
+            {label} is required.
+          </span>
+        ) : null}
+      </div>
+    );
+  };
 
   return (
     <form className="inquiry-sheet" onSubmit={handleSubmit} onInput={trackFill} onReset={() => setFilled({})} noValidate>
@@ -94,16 +118,35 @@ export function ContactForm({
         </svg>
       </div>
       <div className="inquiry-sheet__grid">
-        {field("01", "Name", "name", <input className="form-field" name="name" type="text" autoComplete="name" required />)}
-        {field("02", "Email", "email", <input className="form-field" name="email" type="email" autoComplete="email" required />)}
+        {field("01", "Name", "name", (a) => (
+          <input id={`${uid}-name`} className="form-field" name="name" type="text" autoComplete="name" required {...a} />
+        ))}
+        {field("02", "Email", "email", (a) => (
+          <input id={`${uid}-email`} className="form-field" name="email" type="email" autoComplete="email" required {...a} />
+        ))}
         {field(
           "03",
           "Organization",
           "organization",
-          <input className="form-field" name="organization" type="text" autoComplete="organization" />,
+          (a) => (
+            <input
+              id={`${uid}-organization`}
+              className="form-field"
+              name="organization"
+              type="text"
+              autoComplete="organization"
+              {...a}
+            />
+          ),
           true,
         )}
-        {field("04", "Message", "message", <textarea className="form-field form-textarea" name="message" required />, true)}
+        {field(
+          "04",
+          "Message",
+          "message",
+          (a) => <textarea id={`${uid}-message`} className="form-field form-textarea" name="message" required {...a} />,
+          true,
+        )}
       </div>
       {status.type !== "idle" ? (
         <p

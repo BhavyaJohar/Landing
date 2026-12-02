@@ -39,8 +39,8 @@ export default function ContactPage() {
     <main id="main-content">
       <StructuredData id="contact-schema" data={contactSchema} />
 
-      <section className="page-hero" data-enter aria-labelledby="contact-title">
-        <div className="wrap page-hero__grid">
+      <section className="page-hero page-hero--headline" data-enter aria-labelledby="contact-title">
+        <div className="wrap">
           <div className="page-hero__copy">
             <p className="kicker enter" style={{ ["--i" as string]: 0 }}>
               Collaboration Inquiries
@@ -48,6 +48,8 @@ export default function ContactPage() {
             <h1 id="contact-title" className="display enter" style={{ ["--i" as string]: 1 }}>
               Contact Sentinel Gradient.
             </h1>
+          </div>
+          <div className="page-hero__row">
             <p className="lead enter" style={{ ["--i" as string]: 2 }}>
               Share the program, research initiative, or technical evaluation you are advancing. We respond with alignment notes,
               points of contact, and recommended next steps so engagements begin with clarity. For company data and contracting
@@ -57,17 +59,17 @@ export default function ContactPage() {
               </Link>
               .
             </p>
+            <Card className="page-hero__plate enter" style={{ ["--i" as string]: 3 }}>
+              <p className="plate-label">Engagement Signals</p>
+              <RecordList
+                items={[
+                  "Direct leadership contact for AI, machine learning, and applied R&D discussions.",
+                  "Charlottesville-based small business with active SAM registration.",
+                  "Provide mission context so we can align scope, technical focus, and next steps from the outset.",
+                ]}
+              />
+            </Card>
           </div>
-          <Card className="page-hero__plate enter" style={{ ["--i" as string]: 3 }}>
-            <p className="plate-label">Engagement Signals</p>
-            <RecordList
-              items={[
-                "Direct leadership contact for AI, machine learning, and applied R&D discussions.",
-                "Charlottesville-based small business with active SAM registration.",
-                "Provide mission context so we can align scope, technical focus, and next steps from the outset.",
-              ]}
-            />
-          </Card>
         </div>
       </section>
 

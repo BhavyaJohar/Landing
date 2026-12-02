@@ -90,15 +90,17 @@ export default function CapabilitiesPage() {
       <StructuredData id="capabilities-breadcrumbs" data={breadcrumbSchema} />
       <StructuredData id="capabilities-services" data={serviceSchema} />
 
-      <section className="page-hero" data-enter aria-labelledby="cap-title">
-        <div className="wrap page-hero__grid">
-          <div className="page-hero__copy">
-            <p className="kicker enter" style={{ ["--i" as string]: 0 }}>
-              Capabilities Portfolio
-            </p>
-            <h1 id="cap-title" className="display enter" style={{ ["--i" as string]: 1 }}>
-              Our Expertise.
-            </h1>
+      <section className="page-hero page-hero--split" data-enter aria-labelledby="cap-title">
+        <div className="wrap">
+          <div className="page-hero__split">
+            <div className="page-hero__copy">
+              <p className="kicker enter" style={{ ["--i" as string]: 0 }}>
+                Capabilities Portfolio
+              </p>
+              <h1 id="cap-title" className="display enter" style={{ ["--i" as string]: 1 }}>
+                Our Expertise.
+              </h1>
+            </div>
             <p className="lead enter" style={{ ["--i" as string]: 2 }}>
               Sentinel Gradient LLC develops advanced artificial intelligence and machine learning systems for government and
               commercial organizations. Our teams help clients solve complex problems, improve decisions, automate critical
@@ -113,9 +115,10 @@ export default function CapabilitiesPage() {
               for tailored teaming discussions.
             </p>
           </div>
-          <Card className="page-hero__plate enter" style={{ ["--i" as string]: 3 }}>
+          <Card className="focus-plate enter" style={{ ["--i" as string]: 3 }}>
             <p className="plate-label">Evaluation Focus</p>
             <RecordList
+              className="register--cols"
               items={[
                 "Custom AI and machine learning model development.",
                 "Predictive analytics, forecasting, and decision support.",

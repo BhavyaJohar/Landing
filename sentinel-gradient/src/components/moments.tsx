@@ -2,10 +2,15 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/* ---------- Home: Engagement Path, pinned on desktop only ---------- */
+/* ---------- Home: Engagement Path, scroll-linked on desktop only ---------- */
 
 type Step = { step: string; title: string; description: string };
 
+/**
+ * The marker travels the rail while the step list crosses the viewport.
+ * No pinning: the section keeps its natural height, so there is never a
+ * spacer of empty ground after it (and full-page captures read normally).
+ */
 export function EngagementPath({ steps, children }: { steps: Step[]; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -24,7 +29,8 @@ export function EngagementPath({ steps, children }: { steps: Step[]; children: R
       const items = Array.from(section.querySelectorAll<HTMLElement>("[data-step]"));
       const marker = section.querySelector<HTMLElement>(".rail__marker");
       const fill = section.querySelector<HTMLElement>(".rail__fill");
-      if (!items.length || !marker || !fill) return;
+      const track = section.querySelector<HTMLElement>(".engagement__track");
+      if (!items.length || !marker || !fill || !track) return;
       const offset = (i: number) => items[i].offsetTop - items[0].offsetTop;
       const setActive = (i: number) => items.forEach((el, j) => el.toggleAttribute("data-active", j === i));
       const ctx = gsap.context(() => {
@@ -33,10 +39,9 @@ export function EngagementPath({ steps, children }: { steps: Step[]; children: R
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "+=150%",
-            pin: true,
+            trigger: track,
+            start: "top 70%",
+            end: "bottom 45%",
             scrub: 0.6,
             invalidateOnRefresh: true,
             onUpdate: (self) => setActive(Math.round(self.progress * (items.length - 1))),
@@ -129,7 +134,7 @@ export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: Re
       </div>
       <ol ref={listRef} className="register cap-index__list">
         {areas.map((area, i) => (
-          <li key={area.title} data-row={i} className="register__row" data-active={i === active ? "true" : undefined}>
+          <li key={area.title} data-row={i} className="register__row cap-row" data-active={i === active ? "true" : undefined}>
             <span className="index">{String(i + 1).padStart(2, "0")}</span>
             <div className="register__body">
               <div className="cap-index__inline" aria-hidden="true">

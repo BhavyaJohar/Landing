@@ -8,7 +8,11 @@ const ContourCanvas = dynamic(() => import("@/components/contour-canvas"), { ssr
 function canUseWebGL() {
   try {
     const probe = document.createElement("canvas");
-    return Boolean(probe.getContext("webgl2", { failIfMajorPerformanceCaveat: true }));
+    const gl = probe.getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    // Release the probe immediately so at most one live context exists.
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch {
     return false;
   }

@@ -78,7 +78,7 @@ export default function AboutPage() {
     <main id="main-content">
       <StructuredData id="about-schema" data={aboutSchema} />
 
-      <section className="page-hero" data-enter aria-labelledby="about-title">
+      <section className="page-hero page-hero--about" data-enter aria-labelledby="about-title">
         <div className="wrap page-hero__grid">
           <div className="page-hero__copy">
             <p className="kicker enter" style={{ ["--i" as string]: 0 }}>
@@ -112,7 +112,13 @@ export default function AboutPage() {
               </ButtonLink>
             </div>
           </div>
-          <svg className="contour-band" viewBox="0 0 480 600" aria-hidden="true" focusable="false">
+          <svg
+            className="contour-band"
+            viewBox="0 0 480 600"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+            focusable="false"
+          >
             <path d={band.minor} className="poster-minor" />
             <path d={band.major} className="poster-major" />
           </svg>

@@ -590,6 +590,13 @@ h3 {
   padding: 14px 0;
 }
 
+@media (max-width: 767px) {
+  .register__row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
 .register__body > * + * {
   margin-top: 10px;
 }
@@ -610,21 +617,26 @@ h3 {
   }
 }
 
+/* Tags read as one mono line; separators stay attached to the previous tag so a
+   wrapped line never starts with a slash. */
 .tag-line {
-  display: flex;
-  flex-wrap: wrap;
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.7;
   letter-spacing: 0.02em;
   color: var(--muted);
 }
 
-.tag-line li + li::before {
-  content: "/";
-  padding: 0 10px;
+.tag-line li {
+  display: inline;
+}
+
+.tag-line li:not(:last-child)::after {
+  content: "\00a0/ ";
+  white-space: pre-wrap;
 }
 
 /* ---------- Identifier strip ---------- */
@@ -828,15 +840,19 @@ h3 {
 
 /* ---------- Page heroes ---------- */
 
+/* Interior heroes are sized to their content; each page varies the composition
+   around its primary task while sharing type, rules and plates. */
 .page-hero {
-  display: flex;
-  align-items: center;
-  min-height: calc(100svh - var(--header-h));
-  padding-block: 48px 96px;
+  padding-block: 72px 96px;
+}
+
+@media (max-width: 767px) {
+  .page-hero {
+    padding-block: 40px 64px;
+  }
 }
 
 .page-hero__grid {
-  width: min(100% - 2 * var(--margin), var(--wrap));
   align-items: center;
 }
 
@@ -850,15 +866,122 @@ h3 {
   }
 }
 
+/* About: copy beside a quiet contour band (a short strip under 1024). */
 .contour-band {
-  display: none;
+  display: block;
   width: 100%;
-  max-height: 560px;
+  height: 168px;
+  border-block: 1px solid var(--rule);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contour-band {
+    height: 220px;
+  }
 }
 
 @media (min-width: 1024px) {
   .contour-band {
-    display: block;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+    border-block: 0;
+  }
+}
+
+/* Capabilities: headline left, lead right on a shared baseline, then a
+   full-width horizontal Evaluation Focus plate. */
+.page-hero__split {
+  display: grid;
+  gap: 24px;
+}
+
+.page-hero__split .lead {
+  max-width: 60ch;
+}
+
+@media (min-width: 1024px) {
+  .page-hero__split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+  .page-hero__split > .page-hero__copy {
+    grid-column: 1 / 7;
+  }
+  .page-hero__split > .lead {
+    grid-column: 7 / 13;
+    padding-bottom: 10px;
+  }
+}
+
+.focus-plate {
+  margin-top: 56px;
+}
+
+.focus-plate .plate-label {
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  .register--cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .register--cols .register__row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 24px 4px;
+    border-bottom: 0;
+  }
+  .register--cols .register__row:first-child {
+    padding-left: 0;
+  }
+  .register--cols .register__row + .register__row {
+    border-left: 1px solid var(--rule);
+  }
+}
+
+@media (min-width: 1024px) {
+  .focus-plate {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .focus-plate .plate-label {
+    grid-column: 1 / 4;
+    margin: 16px 0 0;
+  }
+  .focus-plate .register {
+    grid-column: 4 / 13;
+  }
+}
+
+/* Contact: the headline runs the full measure; lead and signals sit on a rule beneath. */
+.page-hero--headline .display {
+  max-width: 14em;
+}
+
+.page-hero__row {
+  display: grid;
+  gap: 40px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 1024px) {
+  .page-hero__row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .page-hero__row > .lead {
+    grid-column: 1 / 8;
+  }
+  .page-hero__row > .page-hero__plate {
+    grid-column: 9 / 13;
   }
 }
 
@@ -1041,21 +1164,27 @@ h3 {
 }
 
 @media (min-width: 1024px) {
-  .engagement {
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
+  .engagement__grid {
+    align-items: start;
   }
   .engagement__intro {
     grid-column: 1 / 6;
   }
   .engagement__track {
     grid-column: 7 / 13;
+    padding-top: 8px;
+  }
+  .engagement__step {
+    padding-bottom: 56px;
+  }
+  .engagement__step:last-child {
+    padding-bottom: 0;
   }
 }
 
-.close-band__inner {
-  max-width: 880px;
+/* The close band shares the .wrap edges; only its paragraph is held to a measure. */
+.close-band__inner > p {
+  max-width: 64ch;
 }
 
 /* ---------- Capabilities index ---------- */
@@ -1067,6 +1196,55 @@ h3 {
 .cap-index__inline {
   width: 112px;
   margin-bottom: 8px;
+}
+
+/* Under 1024: no reserved index column. Glyph and index share the first line,
+   title, description and tags take the full measure. */
+@media (max-width: 1023px) {
+  .cap-row {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 12px;
+    align-items: center;
+    padding: 32px 0;
+  }
+  .cap-row .register__body {
+    display: contents;
+  }
+  .cap-row .register__body > * {
+    margin-top: 0;
+  }
+  .cap-row .cap-index__inline {
+    grid-column: 1;
+    grid-row: 1;
+    width: 72px;
+    margin: 0;
+  }
+  .cap-row > .index {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+  }
+  .cap-row h3,
+  .cap-row p,
+  .cap-row .tag-line {
+    grid-column: 1 / -1;
+  }
+  .cap-row .tag-line {
+    margin-top: 2px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cap-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .cap-row .cap-index__inline {
+    width: 96px;
+  }
+  .cap-row p {
+    max-width: 68ch;
+  }
 }
 
 .cap-index__list .register__row[data-active] .index {
@@ -1188,10 +1366,12 @@ h3 {
   margin-top: 6px;
 }
 
-.statement-section .wrap {
-  min-height: 50svh;
-  display: flex;
-  align-items: center;
+@media (min-width: 1024px) {
+  .statement-section .wrap {
+    min-height: 40svh;
+    display: flex;
+    align-items: center;
+  }
 }
 
 .statement {
@@ -1522,6 +1702,28 @@ h3 {
 .form-textarea {
   min-height: 160px;
   resize: vertical;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.field-error::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--signal);
+}
+
+.form-field[aria-invalid="true"] {
+  border-color: var(--signal);
 }
 
 .form-status {
