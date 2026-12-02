@@ -36,55 +36,38 @@ export default function ContactPage() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <StructuredData id="contact-schema" data={contactSchema} />
 
-      <section className="page-hero page-hero--headline" data-enter aria-labelledby="contact-title">
+      <section className="page-hero page-hero--contact" data-enter aria-labelledby="contact-title">
         <div className="wrap">
-          <div className="page-hero__copy">
+          <div className="page-hero__copy contact-intro">
             <p className="kicker enter" style={{ ["--i" as string]: 0 }}>
               Collaboration Inquiries
             </p>
             <h1 id="contact-title" className="display enter" style={{ ["--i" as string]: 1 }}>
               Contact Sentinel Gradient.
             </h1>
-          </div>
-          <div className="page-hero__row">
             <p className="lead enter" style={{ ["--i" as string]: 2 }}>
-              Share the program, research initiative, or technical evaluation you are advancing. We respond with alignment notes,
-              points of contact, and recommended next steps so engagements begin with clarity. For company data and contracting
-              context, review our{" "}
+              Email{" "}
+              <a href="mailto:info@sentinelgradient.com" className="link">
+                info@sentinelgradient.com
+              </a>{" "}
+              or use the form below to share the program or evaluation you are advancing; contracting data is in our{" "}
               <Link href="/contracts" className="link">
                 collaboration readiness overview
               </Link>
               .
             </p>
-            <Card className="page-hero__plate enter" style={{ ["--i" as string]: 3 }}>
-              <p className="plate-label">Engagement Signals</p>
-              <RecordList
-                items={[
-                  "Direct leadership contact for AI, machine learning, and applied R&D discussions.",
-                  "Charlottesville-based small business with active SAM registration.",
-                  "Provide mission context so we can align scope, technical focus, and next steps from the outset.",
-                ]}
-              />
-            </Card>
+            <a href="#inquiry" className="link link--strong contact-intro__jump enter" style={{ ["--i" as string]: 3 }}>
+              Jump to the inquiry form
+            </a>
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="coordinate-title">
-        <div className="wrap">
-          <h2 id="coordinate-title">Coordinate with Sentinel Gradient</h2>
-          <p className="section-intro">
-            Email{" "}
-            <a href="mailto:info@sentinelgradient.com" className="link">
-              info@sentinelgradient.com
-            </a>{" "}
-            with mission context, technology focus, and desired timelines, or use the form below to prepare a structured inquiry.
-          </p>
-          <div className="form-layout">
-            <Card className="form-layout__sheet">
+          <div className="form-layout enter" style={{ ["--i" as string]: 4 }}>
+            <Card id="inquiry" className="form-layout__sheet" role="region" aria-labelledby="inquiry-title">
+              <h2 id="inquiry-title" className="inquiry-sheet__title">
+                Start an inquiry
+              </h2>
               <ContactForm location="contact_page" />
             </Card>
             <aside className="title-block" aria-label="Contact details">
@@ -111,6 +94,14 @@ export default function ContactPage() {
                   </dd>
                 </div>
               </dl>
+              <p className="plate-label title-block__label">Engagement signals</p>
+              <RecordList
+                items={[
+                  "Direct leadership contact for AI, machine learning, and applied R&D discussions.",
+                  "Charlottesville-based small business with active SAM registration.",
+                  "Provide mission context so we can align scope, technical focus, and next steps from the outset.",
+                ]}
+              />
             </aside>
           </div>
         </div>

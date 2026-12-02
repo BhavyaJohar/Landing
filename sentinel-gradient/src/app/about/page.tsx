@@ -75,7 +75,7 @@ export default function AboutPage() {
   const band = contours(BAND_FIELD, 48, 60, 0.09);
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <StructuredData id="about-schema" data={aboutSchema} />
 
       <section className="page-hero page-hero--about" data-enter aria-labelledby="about-title">

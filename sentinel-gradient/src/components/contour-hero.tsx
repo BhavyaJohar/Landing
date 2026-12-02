@@ -1,5 +1,6 @@
 import { HERO_FIELD, HERO_START, HERO_STEP, contourFragmentShader, contours, descent } from "@/lib/contours";
 import { ContourField } from "@/components/contour-field";
+import { HeroSettle } from "@/components/hero-settle";
 
 const VIEW = `0 0 ${HERO_FIELD.w} ${HERO_FIELD.h}`;
 
@@ -21,6 +22,7 @@ export function ContourHero() {
         <path d={lines.major} className="poster-major" />
       </svg>
       <ContourField frag={frag} />
+      <HeroSettle />
       <div className="hero-field__scrim" />
       <svg className="hero-field__overlay" viewBox={VIEW} preserveAspectRatio="xMaxYMid slice" focusable="false">
         <path d={path.d} pathLength={1} className="descent-path" />

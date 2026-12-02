@@ -86,7 +86,7 @@ export default function CapabilitiesPage() {
   const figures = GLYPH_ORDER.map((name) => <ContourGlyph key={name} name={name} />);
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <StructuredData id="capabilities-breadcrumbs" data={breadcrumbSchema} />
       <StructuredData id="capabilities-services" data={serviceSchema} />
 

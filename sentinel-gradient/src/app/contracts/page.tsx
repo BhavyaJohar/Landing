@@ -64,7 +64,7 @@ export default function ContractsPage() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <StructuredData id="contracts-schema" data={contractsSchema} />
 
       <section className="page-hero" data-enter aria-labelledby="contracts-title">

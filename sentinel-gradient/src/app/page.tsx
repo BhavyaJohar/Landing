@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { StructuredData } from "@/components/structured-data";
 import { ContourHero } from "@/components/contour-hero";
+import { BookendContour } from "@/components/bookend-contour";
 import { IdentifierStrip } from "@/components/identifier-strip";
 import { LineGlyph } from "@/components/glyphs";
 import { EngagementPath } from "@/components/moments";
@@ -94,7 +95,7 @@ export default function Home() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <StructuredData id="organization-schema" data={organizationSchema} />
       <StructuredData id="website-schema" data={websiteSchema} />
 
@@ -108,26 +109,10 @@ export default function Home() {
             Advancing Machine Intelligence Through Rigorous Research.
           </h1>
           <p className="lead enter" style={{ ["--i" as string]: 2 }}>
-            Sentinel Gradient LLC develops advanced artificial intelligence and machine learning systems for government and
-            commercial organizations. We help clients solve complex problems, improve decisions, automate critical workflows,
-            and turn data into measurable results.
+            Sentinel Gradient LLC builds AI and machine learning systems that help government and commercial teams make better
+            decisions and automate critical work.
           </p>
-          <p className="enter" style={{ ["--i" as string]: 3 }}>
-            Start with our{" "}
-            <Link href="/capabilities" className="link">
-              technical capabilities
-            </Link>
-            , review the{" "}
-            <Link href="/documents/sentinel-gradient-capability-statement.pdf" className="link">
-              capability statement
-            </Link>
-            , or evaluate{" "}
-            <Link href="/contracts" className="link">
-              contracting readiness
-            </Link>
-            .
-          </p>
-          <div className="btn-row enter" style={{ ["--i" as string]: 4 }}>
+          <div className="btn-row enter" style={{ ["--i" as string]: 3 }}>
             <ButtonLink
               href="/capabilities"
               eventName="nav_internal_click"
@@ -155,6 +140,21 @@ export default function Home() {
           <div className="split__lead">
             <p className="kicker">System Focus</p>
             <h2 id="focus-title">From applied research to deployable intelligence.</h2>
+            <p className="split__note">
+              Start with our{" "}
+              <Link href="/capabilities" className="link">
+                technical capabilities
+              </Link>
+              , review the{" "}
+              <Link href="/documents/sentinel-gradient-capability-statement.pdf" className="link">
+                capability statement
+              </Link>
+              , or evaluate{" "}
+              <Link href="/contracts" className="link">
+                contracting readiness
+              </Link>
+              .
+            </p>
           </div>
           <ul className="focus-grid split__main">
             {systemFocus.map((item, i) => (
@@ -212,7 +212,8 @@ export default function Home() {
         </p>
       </EngagementPath>
 
-      <section className="section close-band" aria-labelledby="close-title">
+      <section className="section close-band close-band--bookend" aria-labelledby="close-title">
+        <BookendContour />
         <div className="wrap close-band__inner">
           <h2 id="close-title" className="h2-large">
             Evaluate fit with our latest capability statement.
