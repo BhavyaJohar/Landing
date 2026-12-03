@@ -22,7 +22,7 @@ const pipeline = [
   },
   {
     title: "Benchmarks in Context",
-    text: "Real-world assistive technology and object-detection work informs practical evaluation constraints.",
+    text: "Assistive vision for ultra-low vision users and object detection in cluttered indoor spaces set the constraints we test against.",
   },
   {
     title: "Accountable Outcomes",
@@ -190,8 +190,8 @@ export default function AboutPage() {
         <div className="wrap">
           <h2 id="approach-title">Our Approach</h2>
           <p className="section-intro">
-            We stay grounded in disciplined applied research practices so partners can trust both the technical direction and
-            the implementation path.
+            Four working habits keep the research disciplined, so partners can trust both the technical direction and the
+            implementation path.
           </p>
           <ol className="register register--two">
             {approachPillars.map((pillar, i) => (

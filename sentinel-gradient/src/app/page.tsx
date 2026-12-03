@@ -13,20 +13,34 @@ const initiatives = [
   {
     title: "Research",
     description:
-      "Developing applied R&D programs that turn AI and machine learning concepts into measurable results.",
+      "Applied R&D that turns machine learning ideas into measured results, such as the AI-based toxicity prediction we entered in NIH’s OligoTox challenge.",
     icon: "research",
   },
   {
     title: "Development",
     description:
-      "Engineering computer vision, NLP, automation, and decision-support prototypes for real-world environments.",
+      "Computer vision, NLP, automation and decision-support prototypes built for real environments, from assistive vision to indoor object detection on edge devices.",
     icon: "development",
   },
   {
     title: "Consulting",
     description:
-      "Working directly with partners to define practical AI solutions, evaluation plans, and deployment paths.",
+      "Working directly with your team to scope the problem, write the evaluation plan and map a realistic deployment path.",
     icon: "consulting",
+  },
+];
+
+const selectedWork = [
+  {
+    meta: "NIH · Open data challenge",
+    title: "Phase 1 winner, OligoTox Open Data Challenge.",
+    description: "An AI-based toxicity prediction approach selected in the first phase of the NIH challenge.",
+  },
+  {
+    meta: "Computer vision · Edge devices",
+    title: "Real-time detection in cluttered indoor spaces.",
+    description:
+      "Detection models for everyday objects in complex indoor environments, built to run with low latency on edge hardware.",
   },
 ];
 
@@ -41,17 +55,20 @@ const engagementPath = [
   {
     step: "01",
     title: "Frame the decision",
-    description: "Define the operational problem, available data, constraints, and measurable success criteria.",
+    description: "We work with your team to define the operational problem, the data you have, constraints, and what success is measured by.",
+    deliverable: "Agreed scope, a data inventory and success criteria.",
   },
   {
     step: "02",
     title: "Prototype the system",
-    description: "Build applied AI, computer vision, automation, NLP, or decision-support capabilities around the use case.",
+    description: "We build the AI, computer vision, automation, NLP, or decision-support capability around your use case.",
+    deliverable: "A working prototype running on your problem.",
   },
   {
     step: "03",
     title: "Validate performance",
-    description: "Test, optimize, and document model behavior so partners can evaluate readiness with evidence.",
+    description: "We test, optimize, and document how the model behaves, so readiness is judged on evidence.",
+    deliverable: "Test results and documented model behavior.",
   },
 ];
 
@@ -169,27 +186,40 @@ export default function Home() {
       </section>
 
       <section className="section section--paper" aria-labelledby="galvat-title">
-        <div className="wrap split split--end">
-          <div className="split__lead">
-            <p className="kicker">Highlighted experience</p>
-            <h2 id="galvat-title" className="h2-large">
-              NIH-funded GALVAT support.
-            </h2>
+        <div className="wrap">
+          <div className="split split--end">
+            <div className="split__lead">
+              <p className="kicker">Selected work</p>
+              <h2 id="galvat-title" className="h2-large">
+                NIH-funded GALVAT support.
+              </h2>
+            </div>
+            <div className="split__main paper-copy">
+              <p className="casefile__lead-meta">NIH-funded subcontract · Assistive vision</p>
+              <p className="lead">
+                Sentinel Gradient supported Applied Universal Dynamics Corporation as a subcontractor, developing AI vision
+                capabilities for ultra-low vision assistive technology.
+              </p>
+              <Link href="/contracts" className="link link--strong">
+                View contracting readiness
+              </Link>
+            </div>
           </div>
-          <div className="split__main paper-copy">
-            <p className="lead">
-              Sentinel Gradient supported Applied Universal Dynamics Corporation as a subcontractor, developing AI vision
-              capabilities for ultra-low vision assistive technology.
-            </p>
-            <Link href="/contracts" className="link link--strong">
-              View contracting readiness
-            </Link>
-          </div>
+          <ul className="casefile" aria-label="More applied work">
+            {selectedWork.map((item) => (
+              <li key={item.title} className="casefile__item">
+                <p className="casefile__meta">{item.meta}</p>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section id="capabilities" className="section" aria-labelledby="services-title">
         <div className="wrap">
+          <p className="kicker">How we work with partners</p>
           <h2 id="services-title">Research, development and consulting.</h2>
           <ul className="columns3">
             {initiatives.map((item) => (
@@ -207,8 +237,8 @@ export default function Home() {
         <p className="kicker">Engagement Path</p>
         <h2 id="engagement-title">A clear route from problem framing to validated capability.</h2>
         <p>
-          The site now mirrors how a partner evaluates us: understand the technical fit, review evidence, then open a focused
-          collaboration discussion.
+          Every stage ends with something your team can review and decide on before the next one starts: first the scope,
+          then a working prototype, then the test evidence.
         </p>
       </EngagementPath>
 

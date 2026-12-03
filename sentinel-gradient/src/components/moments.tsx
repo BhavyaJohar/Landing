@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /* ---------- Home: Engagement Path, scroll-linked on desktop only ---------- */
 
-type Step = { step: string; title: string; description: string };
+type Step = { step: string; title: string; description: string; deliverable?: string };
 
 /**
  * The marker travels the rail while the step list crosses the viewport.
@@ -82,6 +82,12 @@ export function EngagementPath({ steps, children }: { steps: Step[]; children: R
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
+                  {item.deliverable ? (
+                    <p className="engagement__out">
+                      <span className="engagement__out-label">You receive</span>
+                      {item.deliverable}
+                    </p>
+                  ) : null}
                 </div>
               </li>
             ))}
@@ -94,7 +100,7 @@ export function EngagementPath({ steps, children }: { steps: Step[]; children: R
 
 /* ---------- Capabilities: register with sticky figure plate ---------- */
 
-type Area = { title: string; description: string; tags: string[] };
+type Area = { title: string; description: string; tags: string[]; proof?: string };
 
 export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: ReactNode[] }) {
   const [active, setActive] = useState(0);
@@ -142,6 +148,12 @@ export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: Re
               </div>
               <h3>{area.title}</h3>
               <p>{area.description}</p>
+              {area.proof ? (
+                <p className="cap-proof">
+                  <span className="cap-proof__label">In practice</span>
+                  {area.proof}
+                </p>
+              ) : null}
               <ul className="tag-line" aria-label="Key technologies and themes">
                 {area.tags.map((tag) => (
                   <li key={tag}>{tag}</li>

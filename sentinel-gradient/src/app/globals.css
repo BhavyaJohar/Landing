@@ -1100,6 +1100,97 @@ h3 {
   margin-top: 16px;
 }
 
+/* Selected work: the strongest evidence gets an editorial spread on paper,
+   with serif case titles and heavier ink rules instead of numbered lists. */
+.casefile__lead-meta,
+.casefile__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-azure);
+}
+
+.section--paper .paper-copy .lead {
+  color: var(--paper-ink);
+}
+
+.casefile {
+  display: grid;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casefile__item {
+  padding: 24px 0 32px;
+  border-top: 2px solid var(--paper-ink);
+}
+
+.section--paper .casefile__item h3 {
+  margin: 14px 0 12px;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.casefile__item > p:last-child {
+  max-width: 48ch;
+  color: var(--gray-azure);
+}
+
+@media (min-width: 768px) {
+  .casefile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+  .casefile__item {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .casefile {
+    margin-top: 88px;
+  }
+}
+
+/* Engagement path: what the partner holds at the end of each stage. */
+.engagement__step .engagement__out {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--azure-dark);
+  color: var(--ink);
+}
+
+.engagement__out-label,
+.cap-proof__label {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+/* Capabilities: concrete delivered work, where we have it. */
+.cap-proof {
+  padding-left: 14px;
+  border-left: 2px solid var(--azure-dark);
+  color: var(--ink);
+  max-width: 60ch;
+}
+
 .columns3 {
   display: grid;
   margin: 48px 0 0;

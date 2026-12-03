@@ -14,12 +14,14 @@ const capabilityAreas = [
     description:
       "Custom AI and machine learning model development for classification, prediction, optimization, and operational decision support. We focus on practical systems that turn complex data into measurable results.",
     tags: ["ML", "Predictive Analytics", "Model Evaluation", "Optimization"],
+    proof: "AI-based toxicity prediction, selected as a Phase 1 winner in the NIH OligoTox Open Data Challenge.",
   },
   {
     title: "Computer Vision & Sensor Intelligence",
     description:
       "Computer vision and sensor-based intelligence for real-world assistive technology, object detection, and low-latency perception workflows, including AI vision support as an AUD subcontractor on NIH-funded GALVAT work.",
     tags: ["Computer Vision", "Sensors", "Detection", "Edge Performance"],
+    proof: "Real-time detection of everyday objects in complex indoor environments, and AI vision for ultra-low vision users.",
   },
   {
     title: "Natural Language Processing Applications",
@@ -44,6 +46,7 @@ const capabilityAreas = [
     description:
       "Applied R&D programs that move from empirical prototypes to deployable systems, including model optimization, testing, validation, and transition planning for high-stakes environments.",
     tags: ["Applied R&D", "Prototyping", "Validation", "Secure AI"],
+    proof: "Deployable prototypes designed for low latency and edge-device performance.",
   },
 ];
 
@@ -134,8 +137,8 @@ export default function CapabilitiesPage() {
           <p className="kicker">Technical Competencies</p>
           <h2 id="competencies-title">Precision-led research, ready for operational scrutiny.</h2>
           <p className="section-intro">
-            Each capability tile distills the engineering focus areas we bring to partners. The work is grounded in measurable
-            benchmarks, collaborative workflows, and practical solutions that create value beyond research for its own sake.
+            Six areas of engineering we bring to partners. Where we have shipped work in an area, it is noted under “In
+            practice”. Each area is judged against measurable benchmarks rather than research for its own sake.
           </p>
           <CapabilityIndex areas={capabilityAreas} figures={figures} />
         </div>
