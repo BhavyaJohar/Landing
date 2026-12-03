@@ -4,6 +4,7 @@ import { Card, RecordList } from "@/components/ui/card";
 import { StructuredData } from "@/components/structured-data";
 import { CapabilityIndex } from "@/components/moments";
 import { ContourGlyph } from "@/components/glyphs";
+import { CaseFigure, caseStudies } from "@/components/case-figures";
 import { GLYPH_ORDER } from "@/lib/contours";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -141,6 +142,33 @@ export default function CapabilitiesPage() {
             practice”. Each area is judged against measurable benchmarks rather than research for its own sake.
           </p>
           <CapabilityIndex areas={capabilityAreas} figures={figures} />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="practice-title">
+        <div className="wrap">
+          <p className="kicker">In practice</p>
+          <h2 id="practice-title">Three systems behind these competencies.</h2>
+          <p className="section-intro">
+            Each schematic shows how a shipped piece of work moves from input to result, so you can see the system as well as
+            the claim.
+          </p>
+          <ul className="case-grid">
+            {caseStudies.map((item) => (
+              <li key={item.kind} className="case-card">
+                <CaseFigure kind={item.kind} />
+                <div className="case-card__body">
+                  <p className="casefile__meta">{item.meta}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <p className="case-card__area">
+                    <span className="case-card__area-label">Competency</span>
+                    {item.area}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

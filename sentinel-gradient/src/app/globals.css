@@ -1163,6 +1163,213 @@ h3 {
   }
 }
 
+/* ---------- Case figures: one concrete schematic per shipped project ---------- */
+
+.case-fig {
+  --fig-bg: #0d1a2a;
+  --fig-rule: var(--rule);
+  --fig-line: #c9d3dc;
+  --fig-faint: rgba(143, 161, 176, 0.42);
+  --fig-track: rgba(143, 161, 176, 0.18);
+  --fig-accent: var(--signal);
+  --fig-caption: var(--muted);
+  margin: 0;
+}
+
+.section--paper .case-fig {
+  --fig-bg: #e6e4dc;
+  --fig-rule: var(--paper-rule);
+  --fig-line: var(--paper-ink);
+  --fig-faint: rgba(11, 22, 36, 0.32);
+  --fig-track: rgba(11, 22, 36, 0.1);
+  --fig-accent: var(--azure-dark);
+  --fig-caption: var(--gray-azure);
+}
+
+.case-fig__frame {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border: 1px solid var(--fig-rule);
+  border-radius: 12px;
+  background: var(--fig-bg);
+}
+
+.case-fig__frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.case-fig svg path,
+.case-fig svg rect,
+.case-fig svg circle {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-fig .f-line {
+  stroke: var(--fig-line);
+}
+.case-fig .f-faint {
+  stroke: var(--fig-faint);
+}
+.case-fig .f-accent {
+  stroke: var(--fig-accent);
+}
+.case-fig .f-bold {
+  stroke-width: 2.6;
+}
+.case-fig .f-thin {
+  stroke-width: 1;
+}
+.case-fig .f-dash {
+  stroke-dasharray: 3 5;
+}
+.case-fig .f-dim {
+  opacity: 0.6;
+}
+.case-fig .f-wash {
+  fill: var(--fig-accent);
+  fill-opacity: 0.16;
+}
+.case-fig .f-track {
+  fill: var(--fig-track);
+  stroke: none;
+}
+.case-fig .f-fill-bg {
+  fill: var(--fig-bg);
+}
+.case-fig .f-fill-line {
+  fill: var(--fig-line);
+  stroke: none;
+}
+.case-fig .f-fill-accent {
+  fill: var(--fig-accent);
+  stroke: none;
+}
+
+.case-fig__flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fig-caption);
+}
+
+.case-fig__flow ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-fig__tag {
+  padding: 0 6px;
+  border: 1px solid var(--fig-rule);
+  border-radius: 4px;
+}
+
+.case-fig__arrow {
+  margin-right: 10px;
+  color: var(--fig-accent);
+}
+
+.casefile__item .case-fig {
+  margin-bottom: 24px;
+}
+
+.case-feature .case-fig {
+  margin-top: 8px;
+}
+
+@media (min-width: 1024px) {
+  .case-feature {
+    align-items: center;
+  }
+  .case-feature .split__lead {
+    grid-column: 1 / 6;
+  }
+  .case-feature .split__main {
+    grid-column: 7 / 13;
+    margin-top: 0;
+  }
+}
+
+/* Capabilities: the same figures on the dark ground, with the competency they prove. */
+.case-grid {
+  display: grid;
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-card {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.case-card__body > * + * {
+  margin-top: 12px;
+}
+
+.case-card .casefile__meta {
+  color: var(--muted);
+}
+
+.case-card h3 {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.case-card__body > p:not(.casefile__meta) {
+  color: var(--muted);
+}
+
+.case-card__body > p.case-card__area {
+  padding-left: 14px;
+  border-left: 2px solid var(--azure-dark);
+  color: var(--ink);
+}
+
+.case-card__area-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .case-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+
 /* Engagement path: what the partner holds at the end of each stage. */
 .engagement__step .engagement__out {
   margin-top: 14px;
@@ -1975,8 +2182,27 @@ h3 {
   color: var(--ink);
 }
 
-.inquiry-sheet .btn {
+/* Submit + the mail-client handoff note, side by side from tablet up. */
+.form-actions {
+  display: grid;
+  gap: 12px;
   margin-top: 24px;
+}
+
+.form-handoff {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .form-actions {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 20px;
+  }
 }
 
 @media (max-width: 767px) {

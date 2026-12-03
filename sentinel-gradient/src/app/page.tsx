@@ -6,6 +6,7 @@ import { BookendContour } from "@/components/bookend-contour";
 import { IdentifierStrip } from "@/components/identifier-strip";
 import { LineGlyph } from "@/components/glyphs";
 import { EngagementPath } from "@/components/moments";
+import { CaseFigure, type CaseKind } from "@/components/case-figures";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -30,13 +31,15 @@ const initiatives = [
   },
 ];
 
-const selectedWork = [
+const selectedWork: { kind: CaseKind; meta: string; title: string; description: string }[] = [
   {
+    kind: "toxicity",
     meta: "NIH · Open data challenge",
     title: "Phase 1 winner, OligoTox Open Data Challenge.",
     description: "An AI-based toxicity prediction approach selected in the first phase of the NIH challenge.",
   },
   {
+    kind: "detection",
     meta: "Computer vision · Edge devices",
     title: "Real-time detection in cluttered indoor spaces.",
     description:
@@ -187,14 +190,12 @@ export default function Home() {
 
       <section className="section section--paper" aria-labelledby="galvat-title">
         <div className="wrap">
-          <div className="split split--end">
-            <div className="split__lead">
+          <div className="split case-feature">
+            <div className="split__lead paper-copy">
               <p className="kicker">Selected work</p>
               <h2 id="galvat-title" className="h2-large">
                 NIH-funded GALVAT support.
               </h2>
-            </div>
-            <div className="split__main paper-copy">
               <p className="casefile__lead-meta">NIH-funded subcontract · Assistive vision</p>
               <p className="lead">
                 Sentinel Gradient supported Applied Universal Dynamics Corporation as a subcontractor, developing AI vision
@@ -204,10 +205,12 @@ export default function Home() {
                 View contracting readiness
               </Link>
             </div>
+            <CaseFigure kind="assistive" className="split__main case-fig--feature" />
           </div>
           <ul className="casefile" aria-label="More applied work">
             {selectedWork.map((item) => (
               <li key={item.title} className="casefile__item">
+                <CaseFigure kind={item.kind} />
                 <p className="casefile__meta">{item.meta}</p>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
