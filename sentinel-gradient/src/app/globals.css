@@ -75,16 +75,9 @@ body {
   border: 0;
 }
 
-.skip-link:not(:focus) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-}
-
-.skip-link:focus {
+/* One always-sized box: 48px tall in every state, parked above the viewport
+   until focused, so it never measures as a collapsed target. */
+.skip-link {
   position: fixed;
   top: 12px;
   left: 16px;
@@ -92,11 +85,31 @@ body {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
+  min-width: 44px;
   padding: 0 18px;
   border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
+  font-size: 16px;
   font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+main:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
 }
 
 /* ---------- Layout ---------- */
@@ -211,7 +224,7 @@ h3 {
 .kicker {
   margin-bottom: 20px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.12em;
@@ -324,7 +337,7 @@ h3 {
   border: 1px solid transparent;
   border-radius: 12px;
   font-family: var(--font-text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
@@ -445,7 +458,7 @@ h3 {
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--muted);
   transition: color 180ms var(--ease-out);
@@ -624,9 +637,9 @@ h3 {
   padding: 0;
   list-style: none;
   font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.7;
-  letter-spacing: 0.02em;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 
@@ -654,7 +667,7 @@ h3 {
 
 .id-strip dt {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -740,9 +753,10 @@ h3 {
   height: 100%;
 }
 
+/* The GL swap is instant: it only replaces identical iso-lines, so a late
+   swap never starts a new transition after the hero has settled. */
 .hero-field__gl {
   opacity: 0;
-  transition: opacity 300ms var(--ease-out);
 }
 
 .hero-field[data-gl="on"] .hero-field__gl {
@@ -799,6 +813,26 @@ h3 {
   font-size: 15px;
   letter-spacing: 0.02em;
   fill: var(--muted);
+}
+
+/* Phones: H1 in four lines or fewer, both CTAs and the top of the field in
+   the first 375 x 667 screen. */
+@media (max-width: 767px) {
+  .hero-home__copy {
+    padding-top: 20px;
+  }
+  .hero-home__copy .display {
+    max-width: none;
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 2.75rem);
+    line-height: 1.04;
+  }
+  .hero-home__copy .btn-row {
+    margin-top: 24px;
+  }
+  .hero-field {
+    margin-top: 24px;
+    aspect-ratio: 2 / 1;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -958,34 +992,59 @@ h3 {
   }
 }
 
-/* Contact: the headline runs the full measure; lead and signals sit on a rule beneath. */
-.page-hero--headline .display {
-  max-width: 14em;
+/* Contact: one opening section. Short intro, a jump link, then the form
+   itself, so the inquiry starts in the first screen at every width. */
+.page-hero--contact {
+  padding-top: 56px;
 }
 
-.page-hero__row {
-  display: grid;
-  gap: 40px;
+.page-hero--contact .display {
+  font-size: clamp(2.75rem, 1.6rem + 3.6vw, 5rem);
+}
+
+.contact-intro .lead {
+  max-width: 58ch;
+}
+
+.contact-intro > .contact-intro__jump {
+  margin-top: 12px;
+}
+
+.page-hero .form-layout {
   margin-top: 40px;
-  padding-top: 40px;
-  border-top: 1px solid var(--rule);
 }
 
-@media (min-width: 1024px) {
-  .page-hero__row {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: start;
+.inquiry-sheet__title {
+  margin-bottom: 20px;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+}
+
+.title-block__label {
+  margin: 32px 0 4px;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 767px) {
+  .page-hero--contact {
+    padding-top: 28px;
   }
-  .page-hero__row > .lead {
-    grid-column: 1 / 8;
+  .page-hero--contact .display {
+    font-size: clamp(2.25rem, 1.5rem + 3.2vw, 2.75rem);
+    line-height: 1.04;
   }
-  .page-hero__row > .page-hero__plate {
-    grid-column: 9 / 13;
+  .page-hero .form-layout {
+    margin-top: 24px;
+  }
+  .inquiry-sheet__title {
+    margin-bottom: 16px;
   }
 }
 
 /* ---------- Home sections ---------- */
+
+.split__note {
+  max-width: 46ch;
+}
 
 .focus-grid {
   display: grid;
@@ -1039,6 +1098,322 @@ h3 {
 
 .paper-copy > * + * {
   margin-top: 16px;
+}
+
+/* Selected work: the strongest evidence gets an editorial spread on paper,
+   with serif case titles and heavier ink rules instead of numbered lists. */
+.casefile__lead-meta,
+.casefile__meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-azure);
+}
+
+/* Selected work lead: a smaller display size so the heading fits the 5-column
+   lead in two lines, with open leading for the serif descenders, and a fixed
+   gap so the meta line never meets the heading's last baseline. */
+.case-feature .h2-large {
+  font-size: clamp(2.5rem, 1.5rem + 2.6vw, 4rem);
+  line-height: 1.1;
+  max-width: 14ch;
+  overflow-wrap: break-word;
+}
+
+.case-feature .paper-copy > .casefile__lead-meta {
+  margin-top: 28px;
+}
+
+.case-feature .paper-copy > .casefile__lead-meta + .lead {
+  margin-top: 20px;
+}
+
+.section--paper .paper-copy .lead {
+  color: var(--paper-ink);
+}
+
+.casefile {
+  display: grid;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casefile__item {
+  padding: 24px 0 32px;
+  border-top: 2px solid var(--paper-ink);
+}
+
+.section--paper .casefile__item h3 {
+  margin: 14px 0 12px;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.casefile__item > p:last-child {
+  max-width: 48ch;
+  color: var(--gray-azure);
+}
+
+@media (min-width: 768px) {
+  .casefile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+  .casefile__item {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .casefile {
+    margin-top: 88px;
+  }
+}
+
+/* ---------- Case figures: one concrete schematic per shipped project ---------- */
+
+.case-fig {
+  --fig-bg: #0d1a2a;
+  --fig-rule: var(--rule);
+  --fig-line: #c9d3dc;
+  --fig-faint: rgba(143, 161, 176, 0.42);
+  --fig-track: rgba(143, 161, 176, 0.18);
+  --fig-accent: var(--signal);
+  --fig-caption: var(--muted);
+  margin: 0;
+}
+
+.section--paper .case-fig {
+  --fig-bg: #e6e4dc;
+  --fig-rule: var(--paper-rule);
+  --fig-line: var(--paper-ink);
+  --fig-faint: rgba(11, 22, 36, 0.32);
+  --fig-track: rgba(11, 22, 36, 0.1);
+  --fig-accent: var(--azure-dark);
+  --fig-caption: var(--gray-azure);
+}
+
+.case-fig__frame {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border: 1px solid var(--fig-rule);
+  border-radius: 12px;
+  background: var(--fig-bg);
+}
+
+.case-fig__frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.case-fig svg path,
+.case-fig svg rect,
+.case-fig svg circle {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-fig .f-line {
+  stroke: var(--fig-line);
+}
+.case-fig .f-faint {
+  stroke: var(--fig-faint);
+}
+.case-fig .f-accent {
+  stroke: var(--fig-accent);
+}
+.case-fig .f-bold {
+  stroke-width: 2.6;
+}
+.case-fig .f-thin {
+  stroke-width: 1;
+}
+.case-fig .f-dash {
+  stroke-dasharray: 3 5;
+}
+.case-fig .f-dim {
+  opacity: 0.6;
+}
+.case-fig .f-wash {
+  fill: var(--fig-accent);
+  fill-opacity: 0.16;
+}
+.case-fig .f-track {
+  fill: var(--fig-track);
+  stroke: none;
+}
+.case-fig .f-fill-bg {
+  fill: var(--fig-bg);
+}
+.case-fig .f-fill-line {
+  fill: var(--fig-line);
+  stroke: none;
+}
+.case-fig .f-fill-accent {
+  fill: var(--fig-accent);
+  stroke: none;
+}
+
+.case-fig__flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fig-caption);
+}
+
+.case-fig__flow ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-fig__tag {
+  padding: 0 6px;
+  border: 1px solid var(--fig-rule);
+  border-radius: 4px;
+}
+
+.case-fig__arrow {
+  margin-right: 10px;
+  color: var(--fig-accent);
+}
+
+.casefile__item .case-fig {
+  margin-bottom: 24px;
+}
+
+.case-feature .case-fig {
+  margin-top: 8px;
+}
+
+@media (min-width: 1024px) {
+  .case-feature {
+    align-items: center;
+  }
+  .case-feature .split__lead {
+    grid-column: 1 / 6;
+  }
+  .case-feature .split__main {
+    grid-column: 7 / 13;
+    margin-top: 0;
+  }
+}
+
+/* Capabilities: the same figures on the dark ground, with the competency they prove. */
+.case-grid {
+  display: grid;
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-card {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.case-card__body > * + * {
+  margin-top: 12px;
+}
+
+.case-card .casefile__meta {
+  color: var(--muted);
+}
+
+.case-card h3 {
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.case-card__body > p:not(.casefile__meta) {
+  color: var(--muted);
+}
+
+.case-card__body > p.case-card__area {
+  padding-left: 14px;
+  border-left: 2px solid var(--azure-dark);
+  color: var(--ink);
+}
+
+.case-card__area-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .case-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+
+/* Engagement path: what the partner holds at the end of each stage. */
+.engagement__step .engagement__out {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--azure-dark);
+  color: var(--ink);
+}
+
+.engagement__out-label,
+.cap-proof__label {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+/* Capabilities: concrete delivered work, where we have it. */
+.cap-proof {
+  padding-left: 14px;
+  border-left: 2px solid var(--azure-dark);
+  color: var(--ink);
+  max-width: 60ch;
 }
 
 .columns3 {
@@ -1187,7 +1562,167 @@ h3 {
   max-width: 64ch;
 }
 
+/* Home bookend: the descent that starts in the hero arrives beside the
+   capability statement. Absolutely positioned, so it can never shift layout. */
+.close-band--bookend {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.close-band--bookend .close-band__inner {
+  position: relative;
+}
+
+/* Phones: the field fills the lower band, mirrored so the minimum lands to
+   the right of the Download PDF button rather than behind it. */
+.bookend {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 70%;
+  pointer-events: none;
+}
+
+.bookend__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+}
+
+.bookend__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--ground) 0%, rgba(11, 22, 36, 0.6) 40%, rgba(11, 22, 36, 0) 85%);
+}
+
+@media (max-width: 767px) {
+  .close-band--bookend .btn-row .btn {
+    width: auto;
+  }
+}
+
+.bookend-path {
+  fill: none;
+  stroke: var(--azure);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.bookend-ring {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  opacity: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.bookend-dot {
+  fill: var(--signal);
+}
+
+@media (min-width: 768px) {
+  .bookend {
+    width: 60%;
+    height: 100%;
+  }
+  .bookend__svg {
+    transform: none;
+  }
+  .bookend__scrim {
+    background:
+      linear-gradient(90deg, var(--ground) 0%, rgba(11, 22, 36, 0) 35%),
+      linear-gradient(180deg, rgba(11, 22, 36, 0.75) 0%, rgba(11, 22, 36, 0) 55%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bookend {
+    width: 50%;
+  }
+  .bookend__scrim {
+    background: linear-gradient(90deg, var(--ground) 0%, rgba(11, 22, 36, 0) 32%);
+  }
+}
+
 /* ---------- Capabilities index ---------- */
+
+/* Jump index: all six competencies at a glance, above the register. */
+.cap-jump {
+  margin-bottom: 40px;
+  border-block: 1px solid var(--rule);
+}
+
+.cap-jump ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 480px) {
+  .cap-jump ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cap-jump ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cap-jump a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cap-jump .index {
+  padding-top: 0;
+}
+
+.cap-jump a[aria-current] .index {
+  color: var(--azure);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cap-jump a:hover .index {
+    color: var(--azure);
+  }
+}
+
+.cap-jump a:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 2px;
+}
+
+/* Cross-references between competencies and case schematics: full-size targets. */
+.xref {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.cap-row,
+.case-card {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
 
 .cap-index__figure {
   display: none;
@@ -1486,7 +2021,7 @@ h3 {
   background: transparent;
   color: var(--paper-ink);
   font-family: var(--font-text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
   transition: transform 120ms var(--ease-out), background-color 180ms var(--ease-out);
@@ -1640,7 +2175,7 @@ h3 {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--ink);
 }
@@ -1708,7 +2243,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -1735,8 +2270,27 @@ h3 {
   color: var(--ink);
 }
 
-.inquiry-sheet .btn {
+/* Submit + the mail-client handoff note, side by side from tablet up. */
+.form-actions {
+  display: grid;
+  gap: 12px;
   margin-top: 24px;
+}
+
+.form-handoff {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .form-actions {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 20px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1751,7 +2305,7 @@ h3 {
   padding: 64px 0 32px;
   border-top: 1px solid var(--rule);
   background: var(--deep);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -1838,22 +2392,47 @@ h3 {
 
 /* ---------- Motion: only when the reader allows it ---------- */
 
+/* One-shot entrances fill 'backwards' only: base styles already hold the end
+   state, so a finished animation is released instead of retained. Every hero
+   entrance ends by 1900ms; [data-settled] then removes them outright. */
 @media (prefers-reduced-motion: no-preference) {
   [data-enter] .enter {
-    animation: sg-rise 520ms var(--ease-out) both;
+    animation: sg-rise 520ms var(--ease-out) backwards;
     animation-delay: calc(var(--i, 0) * 60ms);
   }
   [data-enter] .enter-late {
-    animation: sg-fade 400ms var(--ease-out) 1500ms both;
+    animation: sg-fade 400ms var(--ease-out) 1500ms backwards;
   }
   .descent-path {
-    animation: sg-draw 1400ms var(--ease-in-out) 200ms both;
+    animation: sg-draw 1400ms var(--ease-in-out) 200ms backwards;
   }
   .descent-marker {
-    animation: sg-settle 500ms var(--ease-out) 1500ms both;
+    animation: sg-settle 500ms var(--ease-out) 1400ms backwards;
   }
   .descent-readout {
-    animation: sg-fade 300ms var(--ease-out) 1650ms both;
+    animation: sg-fade 300ms var(--ease-out) 1600ms backwards;
+  }
+  [data-settled] .enter,
+  [data-settled] .enter-late,
+  [data-settled] .descent-path,
+  [data-settled] .descent-marker,
+  [data-settled] .descent-readout {
+    animation: none;
+  }
+
+  /* Home bookend: armed (undrawn) only once JS knows motion is allowed and
+     the band is still off-screen; one draw when it scrolls into view. */
+  .bookend[data-armed]:not([data-inview]) .bookend-path {
+    stroke-dashoffset: 1;
+  }
+  .bookend[data-armed]:not([data-inview]) .bookend-marker {
+    opacity: 0;
+  }
+  .bookend[data-inview] .bookend-path {
+    animation: sg-draw 1200ms var(--ease-in-out) backwards;
+  }
+  .bookend[data-inview] .bookend-marker {
+    animation: sg-settle 420ms var(--ease-out) 1000ms backwards;
   }
   .mobile-sheet:not([hidden]) {
     animation: sg-sheet 240ms var(--ease-out);
@@ -1913,11 +2492,13 @@ h3 {
   .enter,
   .enter-late,
   .descent-marker,
-  .descent-readout {
+  .descent-readout,
+  .bookend-marker {
     opacity: 1 !important;
     transform: none !important;
   }
-  .descent-path {
+  .descent-path,
+  .bookend-path {
     stroke-dashoffset: 0 !important;
   }
   .btn:active,

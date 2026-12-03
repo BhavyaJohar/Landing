@@ -4,46 +4,61 @@ import { Card, RecordList } from "@/components/ui/card";
 import { StructuredData } from "@/components/structured-data";
 import { CapabilityIndex } from "@/components/moments";
 import { ContourGlyph } from "@/components/glyphs";
+import { CaseFigure, caseStudies } from "@/components/case-figures";
 import { GLYPH_ORDER } from "@/lib/contours";
 import { buildMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 const capabilityAreas = [
   {
+    id: "cap-ml",
+    short: "Machine Learning",
     title: "Applied Machine Learning Research",
     description:
-      "Custom AI and machine learning model development for classification, prediction, optimization, and operational decision support. We focus on practical systems that turn complex data into measurable results.",
-    tags: ["ML", "Predictive Analytics", "Model Evaluation", "Optimization"],
+      "Custom AI and machine learning models for classification, prediction, optimization, and operational decision support.",
+    tags: ["Predictive Analytics", "Model Evaluation", "Optimization"],
+    proof: { label: "OligoTox Phase 1 winner", href: "#case-toxicity" },
   },
   {
+    id: "cap-vision",
+    short: "Computer Vision",
     title: "Computer Vision & Sensor Intelligence",
     description:
-      "Computer vision and sensor-based intelligence for real-world assistive technology, object detection, and low-latency perception workflows, including AI vision support as an AUD subcontractor on NIH-funded GALVAT work.",
-    tags: ["Computer Vision", "Sensors", "Detection", "Edge Performance"],
+      "Computer vision and sensor-based intelligence for assistive technology, object detection, and low-latency perception workflows.",
+    tags: ["Sensors", "Detection", "Edge Performance"],
+    proof: { label: "Assistive vision, NIH-funded GALVAT", href: "#case-assistive" },
   },
   {
+    id: "cap-nlp",
+    short: "NLP",
     title: "Natural Language Processing Applications",
-    description:
-      "NLP systems and language interfaces that help organizations extract, structure, and act on domain-specific information with clear evaluation criteria and deployment constraints.",
-    tags: ["NLP", "Language Systems", "Information Extraction", "Evaluation"],
+    description: "NLP systems and language interfaces that extract, structure, and act on domain-specific information.",
+    tags: ["Information Extraction", "Evaluation"],
   },
   {
+    id: "cap-autonomy",
+    short: "Decision Algorithms",
     title: "Autonomous Systems & Decision Algorithms",
     description:
-      "Autonomous systems and decision algorithms that support automation, anomaly response, and high-stakes operational workflows where performance must remain understandable and testable.",
-    tags: ["Autonomy", "Decision Algorithms", "Anomaly Detection", "Testing"],
+      "Decision algorithms for automation, anomaly response, and high-stakes workflows that must remain understandable and testable.",
+    tags: ["Anomaly Detection", "Testing"],
   },
   {
+    id: "cap-data",
+    short: "Data & Automation",
     title: "Data Engineering & Intelligent Automation",
     description:
-      "Data pipelines, workflow automation, and decision support platforms that connect applied research prototypes to secure, usable systems for government and commercial organizations.",
-    tags: ["Data Engineering", "Automation", "Decision Support", "Deployment"],
+      "Data pipelines, workflow automation, and decision support platforms that connect research prototypes to secure, usable systems.",
+    tags: ["Decision Support", "Deployment"],
   },
   {
+    id: "cap-rnd",
+    short: "Applied R&D",
     title: "Research Prototyping & Applied R&D",
     description:
-      "Applied R&D programs that move from empirical prototypes to deployable systems, including model optimization, testing, validation, and transition planning for high-stakes environments.",
-    tags: ["Applied R&D", "Prototyping", "Validation", "Secure AI"],
+      "Applied R&D from empirical prototypes to deployable systems: model optimization, testing, validation, and transition planning.",
+    tags: ["Validation", "Secure AI"],
+    proof: { label: "Real-time indoor detection", href: "#case-detection" },
   },
 ];
 
@@ -86,7 +101,7 @@ export default function CapabilitiesPage() {
   const figures = GLYPH_ORDER.map((name) => <ContourGlyph key={name} name={name} />);
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <StructuredData id="capabilities-breadcrumbs" data={breadcrumbSchema} />
       <StructuredData id="capabilities-services" data={serviceSchema} />
 
@@ -134,10 +149,39 @@ export default function CapabilitiesPage() {
           <p className="kicker">Technical Competencies</p>
           <h2 id="competencies-title">Precision-led research, ready for operational scrutiny.</h2>
           <p className="section-intro">
-            Each capability tile distills the engineering focus areas we bring to partners. The work is grounded in measurable
-            benchmarks, collaborative workflows, and practical solutions that create value beyond research for its own sake.
+            Six areas of engineering we bring to partners. Jump to any area below; where we have shipped work, “In
+            practice” links to its schematic.
           </p>
           <CapabilityIndex areas={capabilityAreas} figures={figures} />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="practice-title">
+        <div className="wrap">
+          <p className="kicker">In practice</p>
+          <h2 id="practice-title">Three systems behind these competencies.</h2>
+          <p className="section-intro">
+            Each schematic shows how a shipped piece of work moves from input to result, so you can see the system as well as
+            the claim.
+          </p>
+          <ul className="case-grid">
+            {caseStudies.map((item) => (
+              <li key={item.kind} id={`case-${item.kind}`} className="case-card">
+                <CaseFigure kind={item.kind} />
+                <div className="case-card__body">
+                  <p className="casefile__meta">{item.meta}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <p className="case-card__area">
+                    <span className="case-card__area-label">Competency</span>
+                    <Link href={`#${item.areaId}`} className="link xref">
+                      {item.area}
+                    </Link>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

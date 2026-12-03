@@ -19,7 +19,7 @@ const recipientEmail = "bhavya@sentinelgradient.com";
 
 export function ContactForm({
   location,
-  submitLabel = "Submit Inquiry",
+  submitLabel = "Prepare email inquiry",
   subject = "Sentinel Gradient Collaboration Inquiry",
   buttonVariant = "primary",
 }: ContactFormProps) {
@@ -42,7 +42,7 @@ export function ContactForm({
       setMissing({ name: !name, email: !email, message: !message });
       setStatus({
         type: "error",
-        message: "Please provide your name, email, and message before submitting.",
+        message: "Please provide your name, email, and message before preparing the email.",
       });
       return;
     }
@@ -157,9 +157,21 @@ export function ContactForm({
           {status.message}
         </p>
       ) : null}
-      <Button type="submit" variant={buttonVariant} eventName="contact_form_submit" eventParams={{ location }}>
-        {submitLabel}
-      </Button>
+      <div className="form-actions">
+        <Button
+          type="submit"
+          variant={buttonVariant}
+          eventName="contact_form_submit"
+          eventParams={{ location }}
+          aria-describedby={`${uid}-handoff`}
+        >
+          {submitLabel}
+        </Button>
+        <p id={`${uid}-handoff`} className="form-handoff">
+          This opens your email app with the inquiry filled in, addressed to {recipientEmail}. Nothing is sent until you
+          press send there.
+        </p>
+      </div>
     </form>
   );
 }

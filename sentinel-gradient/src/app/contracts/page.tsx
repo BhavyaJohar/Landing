@@ -64,7 +64,7 @@ export default function ContractsPage() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <StructuredData id="contracts-schema" data={contractsSchema} />
 
       <section className="page-hero" data-enter aria-labelledby="contracts-title">
@@ -229,7 +229,7 @@ export default function ContractsPage() {
           <Card className="form-layout__sheet form-layout__sheet--solo">
             <ContactForm
               location="contracts_page"
-              submitLabel="Send Inquiry"
+              submitLabel="Prepare email inquiry"
               subject="Sentinel Gradient Contracting Inquiry"
               buttonVariant="light"
             />
