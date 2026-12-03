@@ -17,6 +17,7 @@
   --paper-ink: #0b1624;
   --paper-rule: rgba(11, 22, 36, 0.14);
   --amber: #e3b341;
+  --green: #4ade80;
   --field-border: #6b7c8a;
 
   --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
@@ -702,7 +703,7 @@ h3 {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--green);
 }
 
 /* ---------- Home hero: the descent ---------- */
