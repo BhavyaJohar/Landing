@@ -11,43 +11,54 @@ import { absoluteUrl, siteConfig } from "@/lib/site";
 
 const capabilityAreas = [
   {
+    id: "cap-ml",
+    short: "Machine Learning",
     title: "Applied Machine Learning Research",
     description:
-      "Custom AI and machine learning model development for classification, prediction, optimization, and operational decision support. We focus on practical systems that turn complex data into measurable results.",
-    tags: ["ML", "Predictive Analytics", "Model Evaluation", "Optimization"],
-    proof: "AI-based toxicity prediction, selected as a Phase 1 winner in the NIH OligoTox Open Data Challenge.",
+      "Custom AI and machine learning models for classification, prediction, optimization, and operational decision support.",
+    tags: ["Predictive Analytics", "Model Evaluation", "Optimization"],
+    proof: { label: "OligoTox Phase 1 winner", href: "#case-toxicity" },
   },
   {
+    id: "cap-vision",
+    short: "Computer Vision",
     title: "Computer Vision & Sensor Intelligence",
     description:
-      "Computer vision and sensor-based intelligence for real-world assistive technology, object detection, and low-latency perception workflows, including AI vision support as an AUD subcontractor on NIH-funded GALVAT work.",
-    tags: ["Computer Vision", "Sensors", "Detection", "Edge Performance"],
-    proof: "Real-time detection of everyday objects in complex indoor environments, and AI vision for ultra-low vision users.",
+      "Computer vision and sensor-based intelligence for assistive technology, object detection, and low-latency perception workflows.",
+    tags: ["Sensors", "Detection", "Edge Performance"],
+    proof: { label: "Assistive vision, NIH-funded GALVAT", href: "#case-assistive" },
   },
   {
+    id: "cap-nlp",
+    short: "NLP",
     title: "Natural Language Processing Applications",
-    description:
-      "NLP systems and language interfaces that help organizations extract, structure, and act on domain-specific information with clear evaluation criteria and deployment constraints.",
-    tags: ["NLP", "Language Systems", "Information Extraction", "Evaluation"],
+    description: "NLP systems and language interfaces that extract, structure, and act on domain-specific information.",
+    tags: ["Information Extraction", "Evaluation"],
   },
   {
+    id: "cap-autonomy",
+    short: "Decision Algorithms",
     title: "Autonomous Systems & Decision Algorithms",
     description:
-      "Autonomous systems and decision algorithms that support automation, anomaly response, and high-stakes operational workflows where performance must remain understandable and testable.",
-    tags: ["Autonomy", "Decision Algorithms", "Anomaly Detection", "Testing"],
+      "Decision algorithms for automation, anomaly response, and high-stakes workflows that must remain understandable and testable.",
+    tags: ["Anomaly Detection", "Testing"],
   },
   {
+    id: "cap-data",
+    short: "Data & Automation",
     title: "Data Engineering & Intelligent Automation",
     description:
-      "Data pipelines, workflow automation, and decision support platforms that connect applied research prototypes to secure, usable systems for government and commercial organizations.",
-    tags: ["Data Engineering", "Automation", "Decision Support", "Deployment"],
+      "Data pipelines, workflow automation, and decision support platforms that connect research prototypes to secure, usable systems.",
+    tags: ["Decision Support", "Deployment"],
   },
   {
+    id: "cap-rnd",
+    short: "Applied R&D",
     title: "Research Prototyping & Applied R&D",
     description:
-      "Applied R&D programs that move from empirical prototypes to deployable systems, including model optimization, testing, validation, and transition planning for high-stakes environments.",
-    tags: ["Applied R&D", "Prototyping", "Validation", "Secure AI"],
-    proof: "Deployable prototypes designed for low latency and edge-device performance.",
+      "Applied R&D from empirical prototypes to deployable systems: model optimization, testing, validation, and transition planning.",
+    tags: ["Validation", "Secure AI"],
+    proof: { label: "Real-time indoor detection", href: "#case-detection" },
   },
 ];
 
@@ -138,8 +149,8 @@ export default function CapabilitiesPage() {
           <p className="kicker">Technical Competencies</p>
           <h2 id="competencies-title">Precision-led research, ready for operational scrutiny.</h2>
           <p className="section-intro">
-            Six areas of engineering we bring to partners. Where we have shipped work in an area, it is noted under “In
-            practice”. Each area is judged against measurable benchmarks rather than research for its own sake.
+            Six areas of engineering we bring to partners. Jump to any area below; where we have shipped work, “In
+            practice” links to its schematic.
           </p>
           <CapabilityIndex areas={capabilityAreas} figures={figures} />
         </div>
@@ -155,7 +166,7 @@ export default function CapabilitiesPage() {
           </p>
           <ul className="case-grid">
             {caseStudies.map((item) => (
-              <li key={item.kind} className="case-card">
+              <li key={item.kind} id={`case-${item.kind}`} className="case-card">
                 <CaseFigure kind={item.kind} />
                 <div className="case-card__body">
                   <p className="casefile__meta">{item.meta}</p>
@@ -163,7 +174,9 @@ export default function CapabilitiesPage() {
                   <p>{item.description}</p>
                   <p className="case-card__area">
                     <span className="case-card__area-label">Competency</span>
-                    {item.area}
+                    <Link href={`#${item.areaId}`} className="link xref">
+                      {item.area}
+                    </Link>
                   </p>
                 </div>
               </li>

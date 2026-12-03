@@ -100,7 +100,14 @@ export function EngagementPath({ steps, children }: { steps: Step[]; children: R
 
 /* ---------- Capabilities: register with sticky figure plate ---------- */
 
-type Area = { title: string; description: string; tags: string[]; proof?: string };
+type Area = {
+  id: string;
+  short: string;
+  title: string;
+  description: string;
+  tags: string[];
+  proof?: { label: string; href: string };
+};
 
 export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: ReactNode[] }) {
   const [active, setActive] = useState(0);
@@ -122,7 +129,20 @@ export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: Re
   const n = String(active + 1).padStart(2, "0");
 
   return (
-    <div className="cap-index">
+    <>
+      <nav className="cap-jump" aria-label="The six competencies">
+        <ol>
+          {areas.map((area, i) => (
+            <li key={area.id}>
+              <a href={`#${area.id}`} aria-current={i === active ? "true" : undefined}>
+                <span className="index">{String(i + 1).padStart(2, "0")}</span>
+                {area.short}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div className="cap-index">
       <div className="cap-index__figure" aria-hidden="true">
         <div className="plate fig-plate">
           <div className="fig-plate__stack">
@@ -140,7 +160,13 @@ export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: Re
       </div>
       <ol ref={listRef} className="register cap-index__list">
         {areas.map((area, i) => (
-          <li key={area.title} data-row={i} className="register__row cap-row" data-active={i === active ? "true" : undefined}>
+          <li
+            key={area.id}
+            id={area.id}
+            data-row={i}
+            className="register__row cap-row"
+            data-active={i === active ? "true" : undefined}
+          >
             <span className="index">{String(i + 1).padStart(2, "0")}</span>
             <div className="register__body">
               <div className="cap-index__inline" aria-hidden="true">
@@ -151,7 +177,9 @@ export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: Re
               {area.proof ? (
                 <p className="cap-proof">
                   <span className="cap-proof__label">In practice</span>
-                  {area.proof}
+                  <a className="link xref" href={area.proof.href}>
+                    {area.proof.label}
+                  </a>
                 </p>
               ) : null}
               <ul className="tag-line" aria-label="Key technologies and themes">
@@ -163,7 +191,8 @@ export function CapabilityIndex({ areas, figures }: { areas: Area[]; figures: Re
           </li>
         ))}
       </ol>
-    </div>
+      </div>
+    </>
   );
 }
 

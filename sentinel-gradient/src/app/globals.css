@@ -1114,6 +1114,24 @@ h3 {
   color: var(--gray-azure);
 }
 
+/* Selected work lead: a smaller display size so the heading fits the 5-column
+   lead in two lines, with open leading for the serif descenders, and a fixed
+   gap so the meta line never meets the heading's last baseline. */
+.case-feature .h2-large {
+  font-size: clamp(2.5rem, 1.5rem + 2.6vw, 4rem);
+  line-height: 1.1;
+  max-width: 14ch;
+  overflow-wrap: break-word;
+}
+
+.case-feature .paper-copy > .casefile__lead-meta {
+  margin-top: 28px;
+}
+
+.case-feature .paper-copy > .casefile__lead-meta + .lead {
+  margin-top: 20px;
+}
+
 .section--paper .paper-copy .lead {
   color: var(--paper-ink);
 }
@@ -1635,6 +1653,76 @@ h3 {
 }
 
 /* ---------- Capabilities index ---------- */
+
+/* Jump index: all six competencies at a glance, above the register. */
+.cap-jump {
+  margin-bottom: 40px;
+  border-block: 1px solid var(--rule);
+}
+
+.cap-jump ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 480px) {
+  .cap-jump ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cap-jump ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cap-jump a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cap-jump .index {
+  padding-top: 0;
+}
+
+.cap-jump a[aria-current] .index {
+  color: var(--azure);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cap-jump a:hover .index {
+    color: var(--azure);
+  }
+}
+
+.cap-jump a:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 2px;
+}
+
+/* Cross-references between competencies and case schematics: full-size targets. */
+.xref {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.cap-row,
+.case-card {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
 
 .cap-index__figure {
   display: none;

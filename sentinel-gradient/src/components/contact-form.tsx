@@ -42,7 +42,7 @@ export function ContactForm({
       setMissing({ name: !name, email: !email, message: !message });
       setStatus({
         type: "error",
-        message: "Please provide your name, email, and message before submitting.",
+        message: "Please provide your name, email, and message before preparing the email.",
       });
       return;
     }

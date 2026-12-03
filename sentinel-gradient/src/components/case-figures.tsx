@@ -16,6 +16,8 @@ type CaseStudy = {
   title: string;
   description: string;
   area: string;
+  /** Anchor id of the competency row this work proves (capabilities page). */
+  areaId: string;
 };
 
 /** Shared project facts, phrased once. Used by the capabilities "In practice" grid. */
@@ -27,6 +29,7 @@ export const caseStudies: CaseStudy[] = [
     description:
       "As a subcontractor to Applied Universal Dynamics Corporation on NIH-funded GALVAT work, we developed AI vision capabilities for ultra-low vision users.",
     area: "02 · Computer Vision & Sensor Intelligence",
+    areaId: "cap-vision",
   },
   {
     kind: "toxicity",
@@ -34,6 +37,7 @@ export const caseStudies: CaseStudy[] = [
     title: "AI-based toxicity prediction.",
     description: "A toxicity prediction approach selected as a Phase 1 winner in the NIH OligoTox Open Data Challenge.",
     area: "01 · Applied Machine Learning Research",
+    areaId: "cap-ml",
   },
   {
     kind: "detection",
@@ -42,6 +46,7 @@ export const caseStudies: CaseStudy[] = [
     description:
       "Detection models for everyday objects in complex indoor environments, built to run with low latency on edge hardware.",
     area: "06 · Research Prototyping & Applied R&D",
+    areaId: "cap-rnd",
   },
 ];
 
